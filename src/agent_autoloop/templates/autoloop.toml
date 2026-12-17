@@ -1,0 +1,10 @@
+agent = "claude"                 # claude | codex | gemini | any [agents.<name>] below
+verify = ["pytest", "-q"]        # argv list, never a shell string
+max_iterations = 30
+max_minutes = 240
+calls_per_hour = 40
+stall_after = 3                  # iterations with no change to the repo
+same_failure_after = 4           # identical verify output in a row
+
+# [agents.custom]
+# argv = ["my-agent", "--prompt-file", "{prompt_file}"]
