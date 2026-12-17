@@ -1,0 +1,17 @@
+# Built-in agent adapters: argv templates (never a shell string). {prompt} is the prompt text, {prompt_file} its path.
+# Rate-limit patterns are matched case-insensitively against the agent's output.
+
+[claude]
+argv = ["claude", "-p", "{prompt}", "--permission-mode", "acceptEdits"]
+resume_args = ["--continue"]
+rate_limit = ["usage limit reached", "5-hour limit", "rate limit", "overloaded"]
+
+[codex]
+argv = ["codex", "exec", "--full-auto", "{prompt}"]
+resume_args = []
+rate_limit = ["rate limit", "usage limit", "429"]
+
+[gemini]
+argv = ["gemini", "-p", "{prompt}"]
+resume_args = []
+rate_limit = ["quota exceeded", "rate limit", "429", "resource_exhausted"]
